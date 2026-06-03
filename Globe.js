@@ -33,7 +33,6 @@ export class UkoiSfaira {
             light: { land: 0x000000, ocean: 0xffffff }
         };
 
-        // NEW: Listen for the window resizing
         window.addEventListener('resize', this.onWindowResize.bind(this));
 
         this.initGlobe();
@@ -218,7 +217,6 @@ export class UkoiSfaira {
         });
     }
 
-    // NEW: Fluidly recalculates the aspect ratio and canvas size when the window changes
     onWindowResize() {
         this.camera.aspect = window.innerWidth / window.innerHeight;
         this.camera.updateProjectionMatrix();
