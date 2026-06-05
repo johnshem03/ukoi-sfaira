@@ -12,22 +12,26 @@ export class UkoiSfaira {
 
         this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
         this.renderer.setSize(window.innerWidth, window.innerHeight);
+
+        this.renderer.domElement.setAttribute('role', 'img');
+        this.renderer.domElement.setAttribute('aria-label', 'Interactive 3D tracking globe');
+
         this.container.appendChild(this.renderer.domElement);
 
         this.controls = new OrbitControls(this.camera, this.renderer.domElement);
-        this.controls.enablePan = false;      
-        this.controls.minDistance = 6;        
-        this.controls.maxDistance = 18;       
-        this.controls.enableDamping = true;   
+        this.controls.enablePan = false;
+        this.controls.minDistance = 6;
+        this.controls.maxDistance = 18;
+        this.controls.enableDamping = true;
         this.controls.dampingFactor = 0.05;
 
         this.autoRotate = true;
 
         this.radius = 5;
-        this.hexSize = 0.017;    
-        this.maxPoints = 200000; 
+        this.hexSize = 0.017;
+        this.maxPoints = 200000;
         
-        this.isDarkMode = false; 
+        this.isDarkMode = false;
         this.colors = {
             dark: { land: 0xffffff, ocean: 0x000000 },
             light: { land: 0x000000, ocean: 0xffffff }
@@ -59,10 +63,10 @@ export class UkoiSfaira {
         
         const dummy = new THREE.Object3D();
         let hexCount = 0;
-        const phi = Math.PI * (3 - Math.sqrt(5)); 
+        const phi = Math.PI * (3 - Math.sqrt(5));
 
         for (let i = 0; i < this.maxPoints; i++) {
-            const y = 1 - (i / (this.maxPoints - 1)) * 2; 
+            const y = 1 - (i / (this.maxPoints - 1)) * 2;
             const radiusAtY = Math.sqrt(1 - y * y);
             const theta = phi * i;
 
@@ -83,7 +87,7 @@ export class UkoiSfaira {
 
             if (brightness < 128) {
                 dummy.position.set(x * this.radius, y * this.radius, z * this.radius);
-                dummy.lookAt(0, 0, 0); 
+                dummy.lookAt(0, 0, 0);
                 dummy.updateMatrix();
                 this.instancedMesh.setMatrixAt(hexCount, dummy.matrix);
                 hexCount++;
@@ -128,15 +132,15 @@ export class UkoiSfaira {
         this.controls.update();
         
         if (this.autoRotate) {
-            if (this.instancedMesh) this.instancedMesh.rotation.y += 0.0015; 
+            if (this.instancedMesh) this.instancedMesh.rotation.y += 0.0015;
             if (this.coreSphere) this.coreSphere.rotation.y += 0.0015;
             if (this.markersContainer) this.markersContainer.rotation.y += 0.0015;
         }
 
         if (this.markers && this.markers.length > 0) {
             this.markers.forEach(markerData => {
-                markerData.time += 0.03; 
-                const scale = 1 + (Math.sin(markerData.time) * 0.5 + 0.5) * 2.5; 
+                markerData.time += 0.03;
+                const scale = 1 + (Math.sin(markerData.time) * 0.5 + 0.5) * 2.5;
                 markerData.aura.scale.set(scale, scale, 1);
                 markerData.aura.material.opacity = 0.8 - (Math.sin(markerData.time) * 0.5 + 0.5) * 0.8;
             });
@@ -152,7 +156,7 @@ export class UkoiSfaira {
         }
 
         const latRad = lat * (Math.PI / 180);
-        const lonRad = -lon * (Math.PI / 180); 
+        const lonRad = -lon * (Math.PI / 180);
 
         const x = Math.cos(latRad) * Math.cos(lonRad) * this.radius;
         const y = Math.sin(latRad) * this.radius;
@@ -160,11 +164,11 @@ export class UkoiSfaira {
 
         const markerGroup = new THREE.Group();
         markerGroup.position.set(x, y, z);
-        markerGroup.lookAt(0, 0, 0); 
-        markerGroup.translateZ(-0.1); 
+        markerGroup.lookAt(0, 0, 0);
+        markerGroup.translateZ(-0.1);
 
         const coreGeometry = new THREE.CylinderGeometry(0.015, 0.015, 0.2, 6);
-        coreGeometry.rotateX(Math.PI / 2); 
+        coreGeometry.rotateX(Math.PI / 2);
         const coreMaterial = new THREE.MeshBasicMaterial({ 
             color: colorHex,
             transparent: true,
@@ -174,7 +178,7 @@ export class UkoiSfaira {
         markerGroup.add(coreMesh);
 
         const auraGeometry = new THREE.CylinderGeometry(0.015, 0.015, 0.2, 6);
-        auraGeometry.rotateX(Math.PI / 2); 
+        auraGeometry.rotateX(Math.PI / 2);
         const auraMaterial = new THREE.MeshBasicMaterial({ 
             color: colorHex,
             transparent: true,
@@ -191,7 +195,7 @@ export class UkoiSfaira {
             group: markerGroup,
             core: coreMesh,
             aura: auraMesh,
-            time: Math.random() * Math.PI * 2 
+            time: Math.random() * Math.PI * 2
         });
         
         return markerGroup;
