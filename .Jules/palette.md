@@ -1,3 +1,6 @@
 ## 2024-06-03 - Added ARIA pressed states and focus visibility to toggle buttons
 **Learning:** Toggle buttons without `aria-pressed` or explicit `focus-visible` states cause significant accessibility issues for keyboard and screen-reader users, as they cannot easily perceive the current active state or current focus element.
 **Action:** Always include `aria-pressed` attributes that update dynamically for buttons functioning as toggles, and ensure interactive elements have a clear `focus-visible` outline for keyboard navigation.
+## 2026-06-07 - Screen Reader Context for Canvas and Keyboard Shortcut Usability
+**Learning:** 3D canvases inherently lack semantic meaning and represent a literal "black box" to screen readers. Additionally, core interactions can be difficult for keyboard users if they have to repeatedly tab through the interface. Adding `role="img"` and an informative `aria-label` provides essential context for the visual output.
+**Action:** Always provide explicit ARIA roles and labels to `<canvas>` elements to describe the visualization, and introduce single-key shortcuts for high-frequency global actions, indicating them via `aria-keyshortcuts` and standard `title` attributes on their respective UI controls.
