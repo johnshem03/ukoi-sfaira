@@ -1,3 +1,8 @@
 ## 2024-06-03 - Added ARIA pressed states and focus visibility to toggle buttons
 **Learning:** Toggle buttons without `aria-pressed` or explicit `focus-visible` states cause significant accessibility issues for keyboard and screen-reader users, as they cannot easily perceive the current active state or current focus element.
-**Action:** Always include `aria-pressed` attributes that update dynamically for buttons functioning as toggles, and ensure interactive elements have a clear `focus-visible` outline for keyboard navigation.
+**Action:** Always include `aria-pressed` attributes that update dynamically for buttons functioning as toggles, and ensure interactive elements have a clear `focus-visible` outline for keyboard navigation.## 2026-06-09 - Enhanced WebGL Canvas Accessibility
+**Learning:** WebGL canvas elements representing complex visual interactions (like a 3D globe) are completely invisible to screen readers and difficult to navigate with a keyboard by default. Adding , a descriptive , and making it focusable with  makes it perceptible, while wiring  to key events enables functional navigation.
+**Action:** Always wrap interactive 3D WebGL scenes with appropriate ARIA roles/labels, provide a clear  state, and implement keyboard controls for parity with mouse interactions.
+## 2024-05-15 - Enhanced WebGL Canvas Accessibility
+**Learning:** WebGL canvas elements representing complex visual interactions (like a 3D globe) are completely invisible to screen readers and difficult to navigate with a keyboard by default. Adding `role="img"`, a descriptive `aria-label`, and making it focusable with `tabIndex` makes it perceptible, while wiring `OrbitControls` to key events enables functional navigation.
+**Action:** Always wrap interactive 3D WebGL scenes with appropriate ARIA roles/labels, provide a clear `:focus-visible` state, and implement keyboard controls for parity with mouse interactions.
