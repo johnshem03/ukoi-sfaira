@@ -20,6 +20,7 @@ export class UkoiSfaira {
         this.controls.maxDistance = 18;       
         this.controls.enableDamping = true;   
         this.controls.dampingFactor = 0.05;
+        this.controls.listenToKeyEvents(window);
 
         this.autoRotate = true;
 
