@@ -18,6 +18,16 @@ document.getElementById('rotate-btn').addEventListener('click', (e) => {
     e.currentTarget.setAttribute('aria-pressed', String(!isPressed));
 });
 
+document.addEventListener('keydown', (e) => {
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+    if (e.key.toLowerCase() === 't') {
+        document.getElementById('theme-btn').click();
+    }
+    if (e.key.toLowerCase() === 'r') {
+        document.getElementById('rotate-btn').click();
+    }
+});
+
 async function fetchLiveFleetData() {
     try {
         let fleetData = [];
