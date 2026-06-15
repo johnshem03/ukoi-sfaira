@@ -8,14 +8,12 @@ const sfaira = new UkoiSfaira(container, '/earth-mask.jpg');
 document.getElementById('theme-btn').addEventListener('click', (e) => {
     sfaira.toggleTheme();
     document.body.classList.toggle('light-mode');
-    const isPressed = e.currentTarget.getAttribute('aria-pressed') === 'true';
-    e.currentTarget.setAttribute('aria-pressed', String(!isPressed));
+    e.currentTarget.textContent = document.body.classList.contains('light-mode') ? 'Dark Mode' : 'Light Mode';
 });
 
 document.getElementById('rotate-btn').addEventListener('click', (e) => {
     sfaira.toggleRotation();
-    const isPressed = e.currentTarget.getAttribute('aria-pressed') === 'true';
-    e.currentTarget.setAttribute('aria-pressed', String(!isPressed));
+    e.currentTarget.textContent = sfaira.autoRotate ? 'Pause Rotation' : 'Resume Rotation';
 });
 
 async function fetchLiveFleetData() {
