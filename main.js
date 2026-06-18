@@ -12,6 +12,16 @@ document.getElementById('theme-btn').addEventListener('click', (e) => {
     e.currentTarget.setAttribute('aria-pressed', String(!isPressed));
 });
 
+document.addEventListener('keydown', (e) => {
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+
+    if (e.key.toLowerCase() === 't') {
+        document.getElementById('theme-btn').click();
+    } else if (e.key.toLowerCase() === 'r') {
+        document.getElementById('rotate-btn').click();
+    }
+});
+
 document.getElementById('rotate-btn').addEventListener('click', (e) => {
     sfaira.toggleRotation();
     const isPressed = e.currentTarget.getAttribute('aria-pressed') === 'true';
