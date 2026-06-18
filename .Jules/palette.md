@@ -1,3 +1,5 @@
 ## 2024-06-03 - Added ARIA pressed states and focus visibility to toggle buttons
 **Learning:** Toggle buttons without `aria-pressed` or explicit `focus-visible` states cause significant accessibility issues for keyboard and screen-reader users, as they cannot easily perceive the current active state or current focus element.
-**Action:** Always include `aria-pressed` attributes that update dynamically for buttons functioning as toggles, and ensure interactive elements have a clear `focus-visible` outline for keyboard navigation.
+**Action:** Always include `aria-pressed` attributes that update dynamically for buttons functioning as toggles, and ensure interactive elements have a clear `focus-visible` outline for keyboard navigation.## 2024-06-18 - Added keyboard shortcuts and aria-keyshortcuts
+**Learning:** Adding global keyboard shortcuts significantly improves the accessibility for power users and keyboard navigators. Providing explicit visual hints (e.g. `(T)`) and setting `aria-keyshortcuts` ensures users are aware of these interactions.
+**Action:** When adding functional toggles, consider adding lightweight global keyboard shortcuts mapped to descriptive keys, and ensure inputs/textareas are guarded against accidental triggers.
