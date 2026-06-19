@@ -12,6 +12,9 @@ export class UkoiSfaira {
 
         this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
         this.renderer.setSize(window.innerWidth, window.innerHeight);
+        this.renderer.domElement.tabIndex = 0;
+        this.renderer.domElement.setAttribute('role', 'img');
+        this.renderer.domElement.setAttribute('aria-label', 'Interactive 3D globe showing real-time fleet data');
         this.container.appendChild(this.renderer.domElement);
 
         this.controls = new OrbitControls(this.camera, this.renderer.domElement);
@@ -20,6 +23,7 @@ export class UkoiSfaira {
         this.controls.maxDistance = 18;       
         this.controls.enableDamping = true;   
         this.controls.dampingFactor = 0.05;
+        this.controls.listenToKeyEvents(this.renderer.domElement);
 
         this.autoRotate = true;
 
