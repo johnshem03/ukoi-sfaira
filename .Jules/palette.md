@@ -1,3 +1,3 @@
-## 2024-06-03 - Added ARIA pressed states and focus visibility to toggle buttons
-**Learning:** Toggle buttons without `aria-pressed` or explicit `focus-visible` states cause significant accessibility issues for keyboard and screen-reader users, as they cannot easily perceive the current active state or current focus element.
-**Action:** Always include `aria-pressed` attributes that update dynamically for buttons functioning as toggles, and ensure interactive elements have a clear `focus-visible` outline for keyboard navigation.
+## 2026-06-19 - [Three.js Canvas Accessibility]
+**Learning:** By default, Three.js canvas elements are opaque to screen readers and inaccessible via keyboard navigation. Even if OrbitControls are used, users cannot interact with the canvas via keyboard if the canvas isn't focusable.
+**Action:** Always set `tabIndex = 0` on the `renderer.domElement`, assign `role="img"`, provide an appropriate `aria-label`, and ensure `OrbitControls.listenToKeyEvents()` is scoped to the focused canvas rather than `window` to prevent unintended global scrolling/panning. Provide `:focus-visible` styles for visual feedback.
