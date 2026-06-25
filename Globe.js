@@ -12,6 +12,9 @@ export class UkoiSfaira {
 
         this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
         this.renderer.setSize(window.innerWidth, window.innerHeight);
+        this.renderer.domElement.setAttribute('role', 'img');
+        this.renderer.domElement.setAttribute('aria-label', 'Interactive 3D globe visualization showing asset tracking data');
+        this.renderer.domElement.setAttribute('tabindex', '0');
         this.container.appendChild(this.renderer.domElement);
 
         this.controls = new OrbitControls(this.camera, this.renderer.domElement);
