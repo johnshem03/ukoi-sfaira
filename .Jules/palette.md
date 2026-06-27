@@ -1,3 +1,6 @@
 ## 2024-06-03 - Added ARIA pressed states and focus visibility to toggle buttons
 **Learning:** Toggle buttons without `aria-pressed` or explicit `focus-visible` states cause significant accessibility issues for keyboard and screen-reader users, as they cannot easily perceive the current active state or current focus element.
 **Action:** Always include `aria-pressed` attributes that update dynamically for buttons functioning as toggles, and ensure interactive elements have a clear `focus-visible` outline for keyboard navigation.
+## 2026-06-27 - WebGL Canvas Accessibility for 3D Components
+**Learning:** WebGL canvases, typically used for 3D components like interactive globes, are entirely opaque to screen readers by default. Without appropriate ARIA roles and labels, users relying on assistive technologies completely miss the core visual information and interactivity of the application. They are also not naturally focusable, hindering keyboard navigation.
+**Action:** When implementing WebGL/Three.js canvases, always add `role="img"`, a descriptive `aria-label`, and `tabindex="0"` directly to the renderer's DOM element to make the visualization perceivable to screen readers and accessible via keyboard.
