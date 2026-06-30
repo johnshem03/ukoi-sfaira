@@ -14,6 +14,10 @@ export class UkoiSfaira {
         this.renderer.setSize(window.innerWidth, window.innerHeight);
         this.container.appendChild(this.renderer.domElement);
 
+        this.renderer.domElement.setAttribute('role', 'img');
+        this.renderer.domElement.setAttribute('aria-label', 'Interactive 3D globe visualization');
+        this.renderer.domElement.setAttribute('tabindex', '0');
+
         this.controls = new OrbitControls(this.camera, this.renderer.domElement);
         this.controls.enablePan = false;      
         this.controls.minDistance = 6;        
